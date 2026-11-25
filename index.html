@@ -130,6 +130,15 @@ h2 em{font-style:normal;color:var(--sig)}
 .card .stack{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:16px}
 .card .stack a{color:var(--sig);text-decoration:none}
 .card .stack a:hover{text-decoration:underline}
+.card.full{grid-column:span 12;min-height:0;border-color:var(--sig);background:linear-gradient(120deg,#140b07 0%,var(--ink) 55%)}
+.card .cat.new{background:var(--sig);color:var(--ink);border-color:var(--sig);font-weight:600}
+.hal-grid{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center;margin-top:22px}
+.hal-eye{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#2a2a2a 0 40%,#0a0a0a 41% 58%,#555 59% 61%,#151515 62%);display:grid;place-items:center;box-shadow:0 0 0 6px #1d1d1b,0 0 0 8px #3a3a36}
+.hal-eye i{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0 6%,#ffcc33 10%,#ff3b1f 30%,#a10d06 60%,#2a0302 100%);box-shadow:0 0 30px 8px rgba(255,40,20,.55);animation:halpulse 3.2s ease-in-out infinite}
+@keyframes halpulse{50%{box-shadow:0 0 46px 16px rgba(255,40,20,.8);filter:brightness(1.25)}}
+.card.full h3{font-size:44px}
+.card.full p{font-size:16px;max-width:820px;color:#bdb7aa}
+.card.full p strong{color:var(--bone);font-weight:600}
 .card.feature{background:var(--sig);color:var(--ink);border-color:var(--sig)}
 .card.feature p,.card.feature .id,.card.feature .stack{color:rgba(14,14,13,.72)}
 .card.feature .cat{border-color:rgba(14,14,13,.3);color:var(--ink)}
@@ -221,7 +230,8 @@ footer a:hover{color:var(--sig)}
   .tl:nth-child(n+3){border-top:1px solid var(--line)}
   .tl:not(:nth-child(4n+1)){padding-left:0}.tl:nth-child(2n){padding-left:22px}
   .tl:not(:nth-child(4n+1))::before{left:0}.tl:nth-child(2n)::before{left:22px}
-  .card,.card.wide{grid-column:span 12}
+  .card,.card.wide,.card.full{grid-column:span 12}
+  .hal-grid{grid-template-columns:1fr;gap:20px}.hal-eye{width:110px;height:110px}.hal-eye i{width:44px;height:44px}.card.full h3{font-size:34px}
   .svc{grid-template-columns:50px 1fr;gap:10px 20px}
   .svc p{grid-column:2}.svc .arr{display:none}
   .scrollhint{display:none}
@@ -327,6 +337,17 @@ footer a:hover{color:var(--sig)}
       <button data-f="ai">ai / lab</button>
     </div>
     <div class="cards" id="cards">
+      <article class="card full hal reveal" data-c="hw ai">
+        <div class="meta"><span class="id">GSL-010</span><span class="cat new">new · v0.7.0</span></div>
+        <div class="hal-grid">
+          <div class="hal-eye" aria-hidden="true"><i></i></div>
+          <div>
+            <h3>HAL 9000 × HAL Zero</h3>
+            <p>A HAL 9000 desk companion on an M5Stack CoreS3, and his smugger rival <strong>HAL Zero</strong> on the new <strong>Cardputer Zero</strong> (Raspberry Pi CM0, Debian). The two argue over Wi-Fi, see through the IMX219 camera, feel the BMI270 motion sensor, and answer typed or spoken questions from a local AI brain. Say "Hey HAL" and he listens. Optional friends join the conversation: an M5StickC Plus2, an M5Paper, and the original Cardputer.</p>
+            <div class="stack">Cardputer Zero · CoreS3 · local LLM · wake word · 7 releases · <a href="https://github.com/thededman/HAL9000" target="_blank" rel="noopener">repo ↗</a> · <a href="https://github.com/thededman/HAL9000/releases" target="_blank" rel="noopener">releases ↗</a></div>
+          </div>
+        </div>
+      </article>
       <article class="card wide feature reveal" data-c="sec">
         <div class="meta"><span class="id">GSL-001</span><span class="cat">offensive · awareness</span></div>
         <svg class="glyph" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M27 40v-12"/><circle cx="27" cy="25" r="3"/><path d="M19 33a11 11 0 0 1 0-16M35 17a11 11 0 0 1 0 16M13 39a19 19 0 0 1 0-28M41 11a19 19 0 0 1 0 28"/></svg>
@@ -451,7 +472,7 @@ footer a:hover{color:var(--sig)}
       <div class="reveal">
         <h4>Daily drivers</h4>
         <div class="chips">
-          <span class="chip">Kali</span><span class="chip">Burp Suite Pro</span><span class="chip">Metasploit</span><span class="chip">BloodHound</span><span class="chip">OpenVAS</span><span class="chip">HackRF</span><span class="chip">ESP32</span><span class="chip">PlatformIO</span><span class="chip">Meraki</span><span class="chip">AWS</span><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">Local LLMs</span>
+          <span class="chip">Kali</span><span class="chip">Burp Suite Pro</span><span class="chip">Metasploit</span><span class="chip">BloodHound</span><span class="chip">OpenVAS</span><span class="chip">HackRF</span><span class="chip">ESP32</span><span class="chip">Cardputer Zero</span><span class="chip">PlatformIO</span><span class="chip">Meraki</span><span class="chip">AWS</span><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">Local LLMs</span>
         </div>
       </div>
     </div>
@@ -546,7 +567,7 @@ function draw(){
 draw();
 
 // ticker
-const words = ['Penetration Testing','ESP32','Wi-Fi Pineapple','HackRF','Active Directory','OSCP','Local LLMs','E-Ink','Blue Box Alumni','NIST 800-53','Prusa MK4S','RadioShack Kid'];
+const words = ['HAL Zero','Cardputer Zero','Penetration Testing','ESP32','Wi-Fi Pineapple','HackRF','Active Directory','OSCP','Local LLMs','E-Ink','Blue Box Alumni','NIST 800-53','Prusa MK4S','RadioShack Kid'];
 const tk = $('#ticker'); const html = words.map((w,i)=>`<span class="${i%3===0?'h':''}">${w}</span><span><i>✦</i></span>`).join('');
 tk.innerHTML = html + html;
 
@@ -588,7 +609,8 @@ const cmds = {
   whoami: () => `dave dempster — uid=0(tinkerer) gid=1996(it)
 penetration tester · IT director · maker
 <span class="d">first computer: Timex Sinclair 1000 @ age 7</span>`,
-  'ls projects': () => `drwxr-xr-x  evil-twin-live-fire/
+  'ls projects': () => `drwxr-xr-x  hal9000/               <span class="o">NEW v0.7.0</span> <span class="d">→ github.com/thededman/HAL9000</span>
+drwxr-xr-x  evil-twin-live-fire/
 drwxr-xr-x  pc-stats-sidecar/      <span class="d">→ github.com/thededman/Realtime_PC_STATS</span>
 drwxr-xr-x  eink-weather-station/  <span class="d">→ github.com/thededman/m5PaperWeather</span>
 drwxr-xr-x  signal-hunting/
@@ -621,6 +643,8 @@ now    greystone lab`,
   'cat ideas.txt': () => `- make the toaster report its own CVEs
 - teach the scanner to read ham nets out loud
 - one more ESP32. just one more.`,
+  hal: () => `<span class="o">I'm sorry, visitor. I'm afraid I can't do that.</span>\n<span class="d">(he lives on a Cardputer Zero now → github.com/thededman/HAL9000)</span>`,
+  'open the pod bay doors': () => `<span class="o">I'm sorry, Dave. I'm afraid I can't do that.</span>`,
   exit: () => `there is no exit. only the workbench.`,
   hack: () => { document.body.style.filter = 'hue-rotate(90deg)'; setTimeout(()=>document.body.style.filter='',1800); return `<span class="o">ACCESS GRANTED</span> <span class="d">(to absolutely nothing)</span>`; },
   '2600': () => `<span class="o">2600 Hz.</span> you know your history. respect.`,
