@@ -272,6 +272,25 @@ footer a:hover{color:var(--sig)}
 .crt-base i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#55524a,#1b1a17);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 @media (max-width:960px){.mario-grid{grid-template-columns:1fr;gap:50px}.mstats{grid-template-columns:1fr 1fr;row-gap:18px}.mfeat{grid-template-columns:1fr}}
 
+
+/* CASE FILES */
+.cases{background:var(--ink)}
+.caselist{border-top:1px solid var(--line)}
+.case{border-bottom:1px solid var(--line)}
+.case summary{list-style:none;display:grid;grid-template-columns:110px 1fr 220px 30px;gap:24px;align-items:center;padding:22px 0;cursor:pointer;transition:padding .25s,background .25s}
+.case summary::-webkit-details-marker{display:none}
+.case summary:hover{padding-left:14px;background:var(--slab)}
+.case .cn{font-family:var(--mono);font-size:12px;color:var(--sig);letter-spacing:.08em}
+.case .ct{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,36px);text-transform:uppercase;line-height:1}
+.case .cc{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;text-align:right}
+.case .cx{font-family:var(--mono);font-size:22px;color:var(--dim);transition:transform .3s,color .3s;text-align:center}
+.case[open] .cx{transform:rotate(45deg);color:var(--sig)}
+.case[open] summary{background:var(--slab);padding-left:14px}
+.case .cd{padding:4px 30px 28px 148px;background:var(--slab);animation:fade .4s}
+.case .cd p{color:#c3bdb0;max-width:760px;font-size:16px}
+.case .cd .stack{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:12px}
+@media (max-width:960px){.case summary{grid-template-columns:1fr 24px;gap:6px 12px}.case .cn{grid-column:1}.case .ct{grid-column:1}.case .cc{grid-column:1;text-align:left}.case .cx{grid-row:1/4;grid-column:2}.case .cd{padding:4px 14px 24px}}
+
 /* RESPONSIVE */
 @media (max-width:960px){
   nav ul{display:none}
@@ -317,6 +336,7 @@ footer a:hover{color:var(--sig)}
       <li><a href="#mario">ai-mario</a></li>
       <li><a href="#origin">origin</a></li>
       <li><a href="#bench">bench</a></li>
+      <li><a href="#cases">cases</a></li>
       <li><a href="#services">services</a></li>
       <li><a href="#shell">shell</a></li>
     </ul>
@@ -497,13 +517,98 @@ footer a:hover{color:var(--sig)}
         <div class="stack">Prusa MK4S · CNC · MIG/TIG</div>
       </article>
       <article class="card wide reveal" data-c="ai">
-        <div class="meta"><span class="id">GSL-009</span><span class="cat">ai / lab</span></div>
+        <div class="meta"><span class="id">GSL-009</span><span class="cat">app · healthcare</span></div>
+        <svg class="glyph" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="11" width="36" height="34"/><path d="M9 21h36M18 6v9M36 6v9"/><path d="M19 32l5 5 11-11"/></svg>
+        <h3>OffDuty</h3>
+        <p>An iOS and Android app built with my wife, a nurse, for the problem she lived with: the nursing station's time-off book. Staff request days off; managers approve from a queue that knows the staffing floor and warns before a shift drops below minimum.</p>
+        <div class="stack">iOS · Android · AI-paired build · <a href="https://offduty-app.com" target="_blank" rel="noopener">offduty-app.com ↗</a></div>
+      </article>
+      <article class="card reveal" data-c="hw">
+        <div class="meta"><span class="id">GSL-011</span><span class="cat">fabrication · rf</span></div>
+        <svg class="glyph" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 30l46-16-20 30-6-12z"/><path d="M24 32l26-18"/></svg>
+        <h3>Powered Paper Plane</h3>
+        <p>A 3D-printed clip-on motor pod for a paper airplane, steered by the radio and boards from a retired micro helicopter.</p>
+        <div class="stack">PETG · micro motors · LiPo · scavenged RX</div>
+      </article>
+      <article class="card reveal" data-c="hw">
+        <div class="meta"><span class="id">GSL-012</span><span class="cat">home automation</span></div>
+        <svg class="glyph" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 26L27 9l19 17"/><path d="M13 22v23h28V22"/><path d="M22 36a7 7 0 0 1 10 0M19 32a12 12 0 0 1 16 0"/></svg>
+        <h3>House Talks Back</h3>
+        <p>Home Assistant pushing announcements to every Echo in the house, and a private Alexa skill that streams a live DJ mix to the dining-room speakers.</p>
+        <div class="stack">Home Assistant · Alexa skill · VirtualDJ</div>
+      </article>
+      <article class="card reveal" data-c="ai">
+        <div class="meta"><span class="id">GSL-013</span><span class="cat">ai / lab</span></div>
         <svg class="glyph" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="27" cy="27" r="6"/><circle cx="10" cy="12" r="4"/><circle cx="44" cy="12" r="4"/><circle cx="10" cy="42" r="4"/><circle cx="44" cy="42" r="4"/><path d="M13 15l9 8M41 15l-9 8M13 39l9-8M41 39l-9-8"/></svg>
-        <h3>Vibe-Coded Tools</h3>
-        <p>Real applications built with AI as a pair programmer, from an IT management console to a hospital-staffing mobile app.</p>
-        <div class="stack">Claude · Python · Streamlit · mobile</div>
+        <h3>IT Manager Console</h3>
+        <p>My first application designed from scratch: an IT management console built with AI as a pair programmer, plus a self-hosted chat front end for local models.</p>
+        <div class="stack">Python · Streamlit · local LLMs</div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- CASE FILES -->
+<section class="cases" id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><b>03</b> / case files</div>
+      <div>
+        <h2>Real work.<br><em>Real</em> stakes.<br>Names redacted.</h2>
+        <p class="lede">Selected projects from two decades of client work and my day job at a regulated clinical lab, where downtime and data leaks are not an option. Client names and specifics are withheld; the outcomes are not.</p>
+      </div>
+    </div>
+    <div class="caselist">
+      <details class="case reveal">
+        <summary><span class="cn">CASE-01</span><span class="ct">Billing back-office, automated</span><span class="cc">automation · healthcare</span><span class="cx">+</span></summary>
+        <div class="cd"><p>A revenue-cycle portal that reads insurance explanation-of-benefits documents and tags them automatically, an idea borrowed from electronic check processing I built for credit unions. Daily manual work now happens as the documents arrive.</p><div class="stack">Designed, built and pen-tested in-house · MFA · private deployment</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-02</span><span class="ct">Genomics platform, lifted to the cloud</span><span class="cc">cloud · migration</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Moved a clinical genomics application off an aging on-prem server into AWS, with a transit gateway tying the cloud, the production network and a remote lab together over site-to-site VPN.</p><div class="stack">AWS EC2 · Transit Gateway · site-to-site VPN · Docker</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-03</span><span class="ct">Zero-touch laptop provisioning</span><span class="cc">automation · endpoint</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Drop the management agent on a new laptop and it builds itself: a security baseline, VPN profiles and core apps for everyone, then department-specific software by role.</p><div class="stack">RMM automation · silent installers · role-based deployment</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-04</span><span class="ct">Accessioning intake vision</span><span class="cc">build · lab ops</span><span class="cx">+</span></summary>
+        <div class="cd"><p>A camera and touchscreen system for specimen intake stations: it records each hand-off and reads barcodes and QR codes automatically, so fewer typos and proof of delivery. Four-station prototype.</p><div class="stack">Computer vision · barcode/QR · in progress</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-05</span><span class="ct">VR therapy video pipeline</span><span class="cc">media · healthcare</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Rebuilt the video pipeline for a VR wellness program: HEVC transcoding sized for local playback on standalone headsets, managed through device-management APIs.</p><div class="stack">ffmpeg/HEVC · headset MDM · API integration</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-06</span><span class="ct">The Cyber Security Cup</span><span class="cc">awareness · culture</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Turned annual security-awareness training into a company-wide competition: a custom training portal, SOPs, live evil-twin Wi-Fi demos and a 3D-printed trophy for the winning department.</p><div class="stack">Training portal · live demos · gamification</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-07</span><span class="ct">Audit-ready compliance engineering</span><span class="cc">compliance · governance</span><span class="cx">+</span></summary>
+        <div class="cd"><p>SOC 2 evidence automation, a password-hash breach audit pipeline, quarterly user-access reviews, MFA for the ERP with break-glass procedures, and a full policy set including AI-use and BYOD.</p><div class="stack">SOC 2 · access reviews · MFA · policy</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-08</span><span class="ct">Storage &amp; backup overhaul</span><span class="cc">infrastructure</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Re-engineered backup coverage for lab data growth: expanded the SAN to ~29 TB, set up daily backup-health monitoring, and planned a four-year SAN vs cloud vs hybrid strategy.</p><div class="stack">SAN · backup monitoring · capacity planning</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-09</span><span class="ct">Patch-day firefight</span><span class="cc">incident response</span><span class="cx">+</span></summary>
+        <div class="cd"><p>A Windows cumulative update started deadlocking remote-desktop hosts across two sites. I diagnosed it, scripted the out-of-band fix and rolled it out fleet-wide in overnight waves, then tightened server patch policy so it can't happen again.</p><div class="stack">Root-cause analysis · PowerShell · change control</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-10</span><span class="ct">Email spoofing shutdown</span><span class="cc">email security</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Locked down a domain against spoofed mail: DMARC reporting with a staged path to enforcement, and SPF tightened across every service that sends mail for the domain.</p><div class="stack">DMARC · SPF · DKIM</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-11</span><span class="ct">Partner app pen tests</span><span class="cc">offensive</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Authorized tests of vendor-built portals before launch, including file-upload paths and a patient-facing VR portal, with findings fixed before go-live.</p><div class="stack">Web app testing · upload abuse · pre-launch</div></div>
+      </details>
+      <details class="case reveal">
+        <summary><span class="cn">CASE-12</span><span class="ct">Trade-show hologram reel</span><span class="cc">marketing · fun</span><span class="cx">+</span></summary>
+        <div class="cd"><p>Logo loops for a holographic fan display that pulls people into the company booth at a Las Vegas trade show.</p><div class="stack">Motion graphics · hologram fan</div></div>
+      </details>
+    </div>
+    <p class="mnote" style="margin-top:26px">Click a case to open it. Details beyond these are available under NDA.</p>
   </div>
 </section>
 
@@ -511,7 +616,7 @@ footer a:hover{color:var(--sig)}
 <section class="services" id="services">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag"><b>03</b> / hire the lab</div>
+      <div class="tag"><b>04</b> / hire the lab</div>
       <div>
         <h2>Same curiosity.<br><em>Pointed at</em><br>your network.</h2>
         <p class="lede">Small and mid-sized businesses get the same rigor I apply to a regulated clinical lab, delivered by the person who does the work. No sales engineer, no hand-off.</p>
@@ -529,7 +634,7 @@ footer a:hover{color:var(--sig)}
 <section class="termsec grid-bg" id="shell">
   <div class="wrap termgrid">
     <div class="reveal">
-      <div class="tag"><b>04</b> / interactive</div>
+      <div class="tag"><b>05</b> / interactive</div>
       <h2 style="margin-top:22px">Poke<br>the <em>shell.</em></h2>
       <p class="lede">Hackers don't read brochures. Type <span class="mono" style="color:var(--phos)">help</span> and look around. There may be things in here that aren't on the menu.</p>
       <div class="hints" id="hints">
@@ -551,7 +656,7 @@ footer a:hover{color:var(--sig)}
 <!-- TRADES / CERTS -->
 <section class="trades" id="kit">
   <div class="wrap">
-    <div class="tag reveal"><b>05</b> / the kit</div>
+    <div class="tag reveal"><b>06</b> / the kit</div>
     <p class="bigline reveal" style="margin-top:26px">Plumber. Electrician. Machinist. <span class="out">Welder.</span> Engine builder. <span class="hot">Hacker.</span> Turns out it's all the same skill: <span class="out">figuring out how things really work.</span></p>
     <div class="split">
       <div class="reveal">
@@ -574,7 +679,7 @@ footer a:hover{color:var(--sig)}
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="tag reveal"><b>06</b> / open a ticket</div>
+    <div class="tag reveal"><b>07</b> / open a ticket</div>
     <h2 class="reveal">Let's find<br><span class="out">your weak</span><br>spots first.</h2>
     <div class="contact-row reveal">
       <p>Pentest, assessment, a training session that people actually talk about afterward, or just a weird device you want taken apart. Send a note.</p>
@@ -691,6 +796,7 @@ const cmds = {
   help: () => `<span class="o">available commands</span>
   whoami        who runs this place
   ls projects   what's on the bench
+  cases         professional work (redacted)
   mario         what the AI is learning right now
   services      what you can hire
   certs         paper on the wall
@@ -711,7 +817,11 @@ drwxr-xr-x  signal-hunting/
 drwxr-xr-x  esp32-field-kit/
 drwxr-xr-x  agentic-pentest-lab/
 drwxr-xr-x  e-waste-resurrection/
+drwxr-xr-x  offduty/               <span class="d">→ offduty-app.com</span>
+drwxr-xr-x  powered-paper-plane/
+drwxr-xr-x  house-talks-back/
 -rw-r--r--  ideas.txt              <span class="d">(4.2 GB)</span>`,
+  cases: () => { setTimeout(()=>document.getElementById('cases').scrollIntoView({behavior:'smooth'}),900); return `12 case files on record. client names: [REDACTED]\n<span class="d">opening the archive…</span>`; },
   services: () => `01 penetration testing
 02 security assessments (NIST 800-53 / SOC 2)
 03 live-fire awareness training
