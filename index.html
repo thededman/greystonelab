@@ -219,6 +219,53 @@ footer a:hover{color:var(--sig)}
 .logo:hover .gl{animation:glitch .35s steps(2) 2}
 @keyframes glitch{0%{transform:translate(0)}25%{transform:translate(-2px,1px);text-shadow:2px 0 var(--sig),-2px 0 var(--phos)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,2px);text-shadow:-2px 0 var(--sig),2px 0 var(--phos)}100%{transform:none}}
 
+
+/* AI PLAYS MARIO */
+.newpill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--bone);text-decoration:none;border:1px solid var(--sig);padding:8px 14px;margin-bottom:22px;background:rgba(255,90,31,.08);transition:.2s}
+.newpill:hover{background:var(--sig);color:var(--ink)}
+.newpill span:last-child{color:var(--sig)}.newpill:hover span:last-child{color:var(--ink)}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 10px #ff2d2d;animation:blink 1.2s steps(1) infinite;vertical-align:1px;margin-left:6px}
+.newpill .live-dot{margin:0}
+.mario{background:radial-gradient(ellipse at 80% 30%,rgba(255,90,31,.10),transparent 55%),var(--ink);border-bottom:1px solid var(--line)}
+.mario-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.mario .lede strong{color:var(--bone)}
+.mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0 34px;border-top:1px solid var(--line)}
+.mstats div{padding:16px 14px 0 0}
+.mstats .n{display:block;font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--bone)}
+.mstats .n small{font-size:20px;color:var(--sig)}
+.mstats .l{font-family:var(--mono);font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.mfeat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.mfeat li{font-size:14.5px;color:var(--mute);padding-left:16px;border-left:2px solid var(--line)}
+.mfeat b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sig);font-weight:500;margin-bottom:3px}
+.mcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.mbtn{font-family:var(--mono);font-size:14px;padding:15px 22px;background:var(--sig);color:var(--ink);text-decoration:none;font-weight:600;transition:transform .2s,box-shadow .2s}
+.mbtn:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--bone)}
+.mbtn.ghost{background:none;color:var(--bone);border:1px solid var(--line);font-weight:400}
+.mbtn.ghost:hover{border-color:var(--bone);box-shadow:none;transform:none}
+.mnote{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:22px}
+.crt{background:linear-gradient(160deg,#2b2a26,#161513);padding:26px 26px 0;border-radius:22px 22px 10px 10px;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),inset 0 2px 0 rgba(255,255,255,.06)}
+.crt-screen{position:relative;background:#06110a;border-radius:18px/14px;padding:24px 22px 18px;overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.9),inset 0 0 0 3px #000;font-family:var(--mono);color:var(--phos);text-shadow:0 0 6px rgba(166,255,77,.55)}
+.crt-screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none;z-index:3}
+.crt-screen::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6));pointer-events:none;z-index:3;animation:flick 6s infinite}
+@keyframes flick{0%,97%,100%{opacity:1}98%{opacity:.75}}
+.crt-head{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;margin-bottom:16px}
+.crt-head .blink{color:#ff4a3a;text-shadow:0 0 6px #ff4a3a;animation:blink 1.4s steps(1) infinite}
+.lvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lv{font-size:12px;text-align:center;padding:7px 0;border:1px solid rgba(166,255,77,.18);color:rgba(166,255,77,.32);text-shadow:none;position:relative}
+.lv.done{background:rgba(255,90,31,.85);border-color:#ff5a1f;color:#120700;font-weight:600}
+.lv.learn{border-color:var(--phos);color:var(--phos);text-shadow:0 0 6px rgba(166,255,77,.7);animation:learnp 1.6s ease-in-out infinite}
+@keyframes learnp{50%{background:rgba(166,255,77,.18)}}
+.lv .t{display:block;font-size:9px;opacity:.75;margin-top:1px}
+.legend{display:flex;gap:16px;font-size:10px;letter-spacing:.08em;margin:12px 0 10px;color:rgba(166,255,77,.7)}
+.legend .k{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(166,255,77,.3)}
+.legend .k.done{background:#ff5a1f;border-color:#ff5a1f}.legend .k.learn{border-color:var(--phos);background:rgba(166,255,77,.25)}
+.crt-log{height:92px;overflow:hidden;font-size:11.5px;line-height:1.55;border-top:1px dashed rgba(166,255,77,.25);padding-top:8px}
+.crt-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crt-base{display:flex;align-items:center;gap:10px;padding:12px 6px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:#6e6a60}
+.crt-base span{margin-right:auto}
+.crt-base i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#55524a,#1b1a17);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+@media (max-width:960px){.mario-grid{grid-template-columns:1fr;gap:50px}.mstats{grid-template-columns:1fr 1fr;row-gap:18px}.mfeat{grid-template-columns:1fr}}
+
 /* RESPONSIVE */
 @media (max-width:960px){
   nav ul{display:none}
@@ -261,6 +308,7 @@ footer a:hover{color:var(--sig)}
       <span class="gl">Greystone<span>/</span>Lab</span>
     </a>
     <ul>
+      <li><a href="#mario">ai-mario</a></li>
       <li><a href="#origin">origin</a></li>
       <li><a href="#bench">bench</a></li>
       <li><a href="#services">services</a></li>
@@ -274,6 +322,7 @@ footer a:hover{color:var(--sig)}
 <header class="hero" id="top">
   <canvas id="scope" aria-hidden="true"></canvas>
   <div class="wrap">
+    <a class="newpill" href="#mario"><span class="live-dot"></span> NOW TRAINING: AI plays Mario <span>→</span></a>
     <div class="boot" id="boot"></div>
     <h1>
       <span class="row"><span>Take it</span></span>
@@ -295,6 +344,43 @@ footer a:hover{color:var(--sig)}
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="ticker"></div>
 </div>
+
+<!-- NOW TRAINING: AI PLAYS MARIO -->
+<section class="mario" id="mario">
+  <div class="wrap mario-grid">
+    <div class="reveal">
+      <div class="tag"><b>00</b> / now training <span class="live-dot"></span></div>
+      <h2 style="margin-top:22px">One network.<br><em>32 levels.</em><br>No warps.</h2>
+      <p class="lede"><strong>AI Plays Mario</strong>: a neural network teaching itself Super Mario Bros. from raw pixels on a Mac, coached by a local LLM and shown live on a retro CRT. The goal is a speedrun of every level from 1-1 to 8-4, in order, with one network for the whole game. Most AI Mario projects stop at world 1.</p>
+      <div class="mstats">
+        <div><span class="n">~59.8K</span><span class="l">generations</span></div>
+        <div><span class="n">6<small>/32</small></span><span class="l">levels reached</span></div>
+        <div><span class="n">21.5<small>s</small></span><span class="l">best 1-1 clear</span></div>
+        <div><span class="n">263<small>s</small></span><span class="l">best full run</span></div>
+      </div>
+      <ul class="mfeat">
+        <li><b>Teach mode</b> Play it yourself; the network copies you, then tries your lesson five times.</li>
+        <li><b>LLM coach</b> A local Qwen model reviews training every 5 minutes. It coaches, it doesn't play.</li>
+        <li><b>Danger sense</b> Reads enemy positions from game memory so it can tell a threat from scenery.</li>
+        <li><b>Hall of Fame</b> Every flag run recorded: replays, MP4 export, ghost races, evolution videos.</li>
+      </ul>
+      <div class="mcta">
+        <a class="mbtn" href="https://github.com/thededman/ai-plays-mario" target="_blank" rel="noopener">→ view on github</a>
+        <a class="mbtn ghost" href="https://github.com/thededman/ai-plays-mario#how-it-compares" target="_blank" rel="noopener">how it compares ↗</a>
+      </div>
+      <p class="mnote">Snapshot as of Dec 1, 2026 · PPO + PyTorch on Apple GPU · 100% local · bring your own ROM</p>
+    </div>
+    <div class="crt reveal" aria-label="Level progress board">
+      <div class="crt-screen">
+        <div class="crt-head"><span>SPEEDRUN ROUTE</span><span class="blink">● REC</span></div>
+        <div class="lvgrid" id="lvgrid"></div>
+        <div class="legend"><span><i class="k done"></i>learned</span><span><i class="k learn"></i>learning</span><span><i class="k lock"></i>locked</span></div>
+        <div class="crt-log" id="crtlog"></div>
+      </div>
+      <div class="crt-base"><span>GREYSTONE-TV</span><i></i><i></i></div>
+    </div>
+  </div>
+</section>
 
 <!-- ORIGIN -->
 <section class="origin" id="origin">
@@ -567,7 +653,7 @@ function draw(){
 draw();
 
 // ticker
-const words = ['HAL Zero','Cardputer Zero','Penetration Testing','ESP32','Wi-Fi Pineapple','HackRF','Active Directory','OSCP','Local LLMs','E-Ink','Blue Box Alumni','NIST 800-53','Prusa MK4S','RadioShack Kid'];
+const words = ['AI Plays Mario','HAL Zero','Cardputer Zero','Penetration Testing','ESP32','Wi-Fi Pineapple','HackRF','Active Directory','OSCP','Local LLMs','E-Ink','Blue Box Alumni','NIST 800-53','Prusa MK4S','RadioShack Kid'];
 const tk = $('#ticker'); const html = words.map((w,i)=>`<span class="${i%3===0?'h':''}">${w}</span><span><i>✦</i></span>`).join('');
 tk.innerHTML = html + html;
 
@@ -599,6 +685,7 @@ const cmds = {
   help: () => `<span class="o">available commands</span>
   whoami        who runs this place
   ls projects   what's on the bench
+  mario         what the AI is learning right now
   services      what you can hire
   certs         paper on the wall
   nmap &lt;host&gt;   scan something (politely)
@@ -609,7 +696,8 @@ const cmds = {
   whoami: () => `dave dempster — uid=0(tinkerer) gid=1996(it)
 penetration tester · IT director · maker
 <span class="d">first computer: Timex Sinclair 1000 @ age 7</span>`,
-  'ls projects': () => `drwxr-xr-x  hal9000/               <span class="o">NEW v0.7.0</span> <span class="d">→ github.com/thededman/HAL9000</span>
+  'ls projects': () => `drwxr-xr-x  ai-plays-mario/        <span class="o">TRAINING</span> <span class="d">→ github.com/thededman/ai-plays-mario</span>
+drwxr-xr-x  hal9000/               <span class="o">NEW v0.7.0</span> <span class="d">→ github.com/thededman/HAL9000</span>
 drwxr-xr-x  evil-twin-live-fire/
 drwxr-xr-x  pc-stats-sidecar/      <span class="d">→ github.com/thededman/Realtime_PC_STATS</span>
 drwxr-xr-x  eink-weather-station/  <span class="d">→ github.com/thededman/m5PaperWeather</span>
@@ -643,6 +731,7 @@ now    greystone lab`,
   'cat ideas.txt': () => `- make the toaster report its own CVEs
 - teach the scanner to read ham nets out loud
 - one more ESP32. just one more.`,
+  mario: () => { setTimeout(() => location.hash = 'mario', 1200); return `<span class="o">training…</span> gen ~59,800 · 6/32 levels reached · no warps\n<span class="d">→ github.com/thededman/ai-plays-mario</span>`; },
   hal: () => `<span class="o">I'm sorry, visitor. I'm afraid I can't do that.</span>\n<span class="d">(he lives on a Cardputer Zero now → github.com/thededman/HAL9000)</span>`,
   'open the pod bay doors': () => `<span class="o">I'm sorry, Dave. I'm afraid I can't do that.</span>`,
   exit: () => `there is no exit. only the workbench.`,
@@ -689,6 +778,25 @@ addEventListener('keydown', e => {
     location.hash = 'shell'; setTimeout(() => { out('<span class="o">// KONAMI ACCEPTED — phosphor mode engaged. 30 lives granted.</span>'); tin.focus(); }, 600);
   }
 });
+
+
+// AI plays Mario board (snapshot Dec 1, 2026)
+(() => {
+  const best = {'1-1':'21.5s','1-2':'23.9s','1-3':'16.5s','1-4':'15.2s','2-1':'23.6s','2-2':'39.7s'};
+  const learned = ['1-1','1-2','1-3','1-4'], learning = ['2-1','2-2'];
+  const g = document.getElementById('lvgrid'); if (!g) return;
+  let h = '';
+  for (let w = 1; w <= 8; w++) for (let l = 1; l <= 4; l++) {
+    const id = w + '-' + l, c = learned.includes(id) ? 'done' : learning.includes(id) ? 'learn' : '';
+    h += `<div class="lv ${c}">${id}${best[id] ? `<span class="t">${best[id]}</span>` : ''}</div>`;
+  }
+  g.innerHTML = h;
+  const lines = ['> gen ~59,800 · one network, all levels','> 1-1 FLAG  21.5s','> 1-4 FLAG  15.2s  castle cleared','> qwen coach: review in 5:00','> danger sense: 5 enemy slots tracked','> 2-2 underwater · learning now','> best run: 1-1 → 2-2 in 263s','> teach mode ready: press TEACH','> warps: disabled. no shortcuts.','> target: 8-4'];
+  const log = document.getElementById('crtlog'); let i = 0;
+  const push = () => { const d = document.createElement('div'); d.textContent = lines[i++ % lines.length]; log.appendChild(d); while (log.children.length > 5) log.firstChild.remove(); };
+  for (let k = 0; k < 5; k++) push();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(push, 1800);
+})();
 
 // console greeting
 console.log('%c GREYSTONE LAB ', 'background:#ff5a1f;color:#0e0e0d;font:900 22px sans-serif;padding:6px 10px');
