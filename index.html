@@ -379,7 +379,7 @@ footer a:hover{color:var(--sig)}
       <h2 style="margin-top:22px">One network.<br><em>32 levels.</em><br>No warps.</h2>
       <p class="lede"><strong>AI Plays Mario</strong>: a neural network teaching itself Super Mario Bros. from raw pixels on a Mac, coached by a local LLM and shown live on a retro CRT. The goal is a speedrun of every level from 1-1 to 8-4, in order, with one network for the whole game. Most AI Mario projects stop at world 1.</p>
       <div class="mstats">
-        <div><span class="n">60K<small>+</small></span><span class="l">generations</span></div>
+        <div><span class="n">87K<small>+</small></span><span class="l">generations</span></div>
         <div><span class="n">9<small>/32</small></span><span class="l">levels reached</span></div>
         <div><span class="n">21.5<small>s</small></span><span class="l">best 1-1 clear</span></div>
         <div><span class="n">W3</span><span class="l">reached on its own</span></div>
@@ -876,7 +876,7 @@ function wakeHal(){
 }
 function runMario(){
   const seq = [
-    ['> loading network · gen 60K+', 300],
+    ['> loading network · gen 87,566', 300],
     ['> 1-1 ......... FLAG 21.5s', 420],
     ['> 1-2 ......... FLAG 23.9s', 420],
     ['> 1-3 ......... FLAG 16.5s', 420],
@@ -947,7 +947,7 @@ addEventListener('keydown', e => {
     h += `<div class="lv ${c}">${id}${best[id] ? `<span class="t">${best[id]}</span>` : ''}</div>`;
   }
   g.innerHTML = h;
-  const lines = ['> gen 60K+ · one network, all levels','> 1-1 FLAG  21.5s','> 1-4 FLAG  15.2s  castle cleared','> qwen coach: review in 5:00','> danger sense: 5 enemy slots tracked','> world 2 cleared on its own','> 3-1 · WORLD 3 · learning now','> teach mode ready: press TEACH','> warps: disabled. no shortcuts.','> target: 8-4'];
+  const lines = ['> gen 87,566 · one network, all levels','> 1-1 FLAG  21.5s','> 1-4 FLAG  15.2s  castle cleared','> qwen coach: review in 5:00','> danger sense: 5 enemy slots tracked','> world 2 cleared on its own','> 3-1 · WORLD 3 · learning now','> teach mode ready: press TEACH','> warps: disabled. no shortcuts.','> target: 8-4'];
   const log = document.getElementById('crtlog'); let i = 0;
   const push = () => { const d = document.createElement('div'); d.textContent = lines[i++ % lines.length]; log.appendChild(d); while (log.children.length > 5) log.firstChild.remove(); };
   for (let k = 0; k < 5; k++) push();
